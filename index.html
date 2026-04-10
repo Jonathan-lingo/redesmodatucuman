@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Redes Moda</title>
+  <meta name="description" content="Conecta con diseñadores, modelos y apasionados de la moda. Comparte tu estilo, descubre tendencias en redesmoda.com.ar"/>
+  <meta name="author" content="Redes Moda"/>
+  <link rel="canonical" href="https://www.redesmoda.com.ar"/>
+  <meta property="og:title" content="Redes Moda"/>
+  <meta property="og:description" content="La red social de moda argentina"/>
+  <meta property="og:url" content="https://www.redesmoda.com.ar"/>
+  <meta property="og:type" content="website"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --black: #0A0A0A;
+      --gold: #C9A84C;
+      --rose: #D4A5A5;
+      --charcoal: #2A2A2A;
+      --warm-gray: #8A8480;
+      --off-white: #FAF7F2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--black);
+      border-radius: 50%;
+      position: fixed; z-index: 9999;
+      pointer-events: none;
+      transition: transform 0.15s ease, background 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; z-index: 9998;
+      pointer-events: none;
+      transition: transform 0.3s ease, width 0.3s, height 0.3s, border-color 0.3s;
+      transform: translate(-50%, -50%);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: rgba(245, 240, 232, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      color: var(--black);
+      text-decoration: none;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions {
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .btn-outline {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--black);
+      background: transparent;
+      color: var(--black);
+      cursor: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-outline:hover { background: var(--black); color: var(--cream); }
+    .btn-solid {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--black);
+      cursor: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-solid:hover { background: var(--black); color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+      position: relative;
+    }
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 2rem; height: 1px;
+      background: var(--gold);
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.6;
+      max-width: 28rem;
+      margin-bottom: 3rem;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem;
+    }
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--black);
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin-top: 0.25rem;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+      height: 100%;
+    }
+    .hero-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-img:first-child {
+      grid-row: span 2;
+    }
+    .hero-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .hero-img:hover img { transform: scale(1.05); }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .hero-img:hover .hero-img-overlay { opacity: 1; }
+
+    /* TRENDING STRIP */
+    .ticker-wrap {
+      background: var(--black);
+      color: var(--cream);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-content {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+      gap: 4rem;
+    }
+    .ticker-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .ticker-dot { color: var(--gold); font-size: 1rem; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* FEED SECTION */
+    .section {
+      padding: 6rem 5rem;
+    }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3.5rem;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block; width: 2rem; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .see-all {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 0.1rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .see-all:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* POSTS GRID */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .post-card {
+      position: relative;
+      background: var(--off-white);
+      overflow: hidden;
+      cursor: none;
+      transition: transform 0.3s ease, box-shadow 0.3s;
+    }
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .post-card:first-child {
+      grid-row: span 2;
+    }
+    .post-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .post-card:first-child .post-img {
+      aspect-ratio: auto;
+      height: calc(100% - 120px);
+    }
+    .post-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .post-card:hover .post-img img { transform: scale(1.04); }
+    .post-info {
+      padding: 1rem 1.25rem;
+    }
+    .post-user {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .avatar img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .user-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--charcoal);
+    }
+    .post-caption {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.4;
+      margin-bottom: 0.6rem;
+    }
+    .post-tags {
+      display: flex; gap: 0.4rem; flex-wrap: wrap;
+    }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      background: rgba(201, 168, 76, 0.1);
+      padding: 0.2rem 0.5rem;
+    }
+    .post-actions {
+      display: flex; gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .action-btn {
+      background: none; border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--warm-gray);
+      cursor: none;
+      display: flex; align-items: center; gap: 0.3rem;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .action-btn:hover { color: var(--black); }
+    .action-btn.liked { color: #C96A6A; }
+    .action-btn svg { width: 13px; height: 13px; }
+
+    /* COMENTARIOS */
+    .comments-section {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .comments-section.open {
+      max-height: 400px;
+    }
+    .comments-list {
+      padding: 0.75rem 1.25rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 180px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+    }
+    .comment-item {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+    .comment-avatar {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .comment-body {
+      background: var(--off-white);
+      padding: 0.45rem 0.75rem;
+      flex: 1;
+    }
+    .comment-user {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .comment-text {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.35;
+    }
+    .comment-input-row {
+      display: flex;
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    .comment-input {
+      flex: 1;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-right: none;
+      padding: 0.5rem 0.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      background: var(--off-white);
+      outline: none;
+      color: var(--black);
+      transition: border-color 0.2s;
+    }
+    .comment-input:focus { border-color: var(--gold); }
+    .comment-send {
+      background: var(--black);
+      border: 1px solid var(--black);
+      padding: 0.5rem 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      cursor: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .comment-send:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+    /* DESIGNERS */
+    .designers-section {
+      background: var(--black);
+      color: var(--cream);
+      padding: 6rem 5rem;
+    }
+    .designers-section .section-label { color: var(--gold); }
+    .designers-section .section-title { color: var(--cream); }
+    .designers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .designer-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .designer-img {
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .designer-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+      transition: transform 0.5s, filter 0.5s;
+    }
+    .designer-card:hover .designer-img img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+    .designer-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    }
+    .designer-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+    }
+    .designer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cream);
+      font-style: italic;
+    }
+    .designer-handle {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+    .designer-follow {
+      margin-top: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      padding: 0.35rem 0.8rem;
+      cursor: none;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .designer-follow:hover { background: var(--gold); color: var(--black); }
+
+    /* TRENDING TOPICS */
+    .topics-section {
+      padding: 6rem 5rem;
+      background: var(--off-white);
+    }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+    .topic-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: none;
+    }
+    .topic-card:nth-child(1) { grid-column: span 2; aspect-ratio: auto; }
+    .topic-card:nth-child(5) { grid-column: span 2; }
+    .topic-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .topic-card:hover .topic-img { transform: scale(1.05); }
+    .topic-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .topic-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-style: italic;
+      color: white;
+    }
+    .topic-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-top: 0.3rem;
+    }
+
+    /* STORY CIRCLE */
+    .stories-section {
+      padding: 3rem 5rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .stories-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .stories-scroll::-webkit-scrollbar { display: none; }
+    .story-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.5rem;
+      flex-shrink: 0;
+      cursor: none;
+    }
+    .story-ring {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--rose), #8B4A8B);
+      padding: 2px;
+      transition: transform 0.2s;
+    }
+    .story-ring:hover { transform: scale(1.05); }
+    .story-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: var(--cream);
+      padding: 3px;
+      overflow: hidden;
+    }
+    .story-inner img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .story-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--charcoal);
+    }
+    .story-add .story-ring {
+      background: var(--cream);
+      border: 1px dashed var(--warm-gray);
+    }
+    .story-add-icon {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      color: var(--warm-gray);
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: var(--black);
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .newsletter-left .section-label { color: var(--gold); }
+    .newsletter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-top: 1rem;
+    }
+    .newsletter-sub {
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+    .newsletter-form {
+      display: flex;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+    }
+    .newsletter-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--cream);
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: var(--warm-gray); }
+    .newsletter-submit {
+      background: var(--gold);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      cursor: none;
+      transition: background 0.2s;
+    }
+    .newsletter-submit:hover { background: var(--cream); }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 3rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .footer-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--warm-gray);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .fade-up:nth-child(1) { animation-delay: 0.1s; }
+    .fade-up:nth-child(2) { animation-delay: 0.25s; }
+    .fade-up:nth-child(3) { animation-delay: 0.4s; }
+    .fade-up:nth-child(5) { animation-delay: 0.7s; }
+
+    /* Corrección del error tipográfico en .modal-close aquí 👇 */
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.5rem;
+      background: none; border: none;
+    }
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    .modal p {
+      font-size: 1rem; color: var(--warm-gray);
+      margin-bottom: 1.5rem; line-height: 1.6;
+    }
+    .modal-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .modal-input {
+      border: 1px solid rgba(0,0,0,0.15);
+      padding: 0.8rem 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      background: var(--off-white);
+      outline: none;
+      color: var(--black);
+      transition: border-color 0.2s;
+    }
+    .modal-input:focus { border-color: var(--gold); }
+    .modal-btn {
+      background: var(--black);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .modal-btn:hover { background: var(--gold); color: var(--black); }
+    .modal-switch {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+    }
+    .modal-switch a { color: var(--gold); cursor: none; text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .section { padding: 4rem 1.5rem; }
+      .posts-grid { grid-template-columns: 1fr 1fr; }
+      .posts-grid .post-card:first-child { grid-row: auto; }
+      .designers-section { padding: 4rem 1.5rem; }
+      .designers-grid { grid-template-columns: 1fr 1fr; }
+      .topics-section { padding: 4rem 1.5rem; }
+      .topics-grid { grid-template-columns: repeat(3, 1fr); }
+      .newsletter { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+      .stories-section { padding: 2rem 1.5rem; }
+    }
+
+    /* SOCIAL ICONS */
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; height: 30px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 50%;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .social-icon:hover { transform: translateY(-2px); }
+    .social-icon.instagram:hover { background: #E1306C; border-color: #E1306C; color: white; }
+    .social-icon.tiktok:hover    { background: #000; border-color: #000; color: white; }
+    .social-icon.facebook:hover  { background: #1877F2; border-color: #1877F2; color: white; }
+    .social-icon svg { width: 14px; height: 14px; }
+
+    /* Footer social (sobre fondo negro) */
+    .footer-social .social-icon {
+      border-color: rgba(255,255,255,0.15);
+      color: var(--warm-gray);
+    }
+    .footer-social .social-icon.instagram:hover { background: #E1306C; border-color: #E1306C; color: white; }
+    .footer-social .social-icon.tiktok:hover    { background: #69C9D0; border-color: #69C9D0; color: #000; }
+    .footer-social .social-icon.facebook:hover  { background: #1877F2; border-color: #1877F2; color: white; }
+
+    /* WHATSAPP FLOTANTE */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+    .whatsapp-btn {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      cursor: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+    }
+    .whatsapp-btn svg { width: 28px; height: 28px; fill: white; }
+    .whatsapp-tooltip {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .whatsapp-fab:hover .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* GALERÍA DE LOOKS */
+    .gallery-section { padding: 6rem 5rem; background: var(--cream); }
+    .gallery-filters {
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: transparent; color: var(--charcoal);
+      cursor: none; transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--black); color: var(--cream); border-color: var(--black);
+    }
+    .gallery-masonry { columns: 4; column-gap: 1rem; }
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 1rem;
+      position: relative; overflow: hidden; cursor: none;
+    }
+    .gallery-item img { width: 100%; display: block; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-look-user {
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.1em; color: var(--gold);
+    }
+    .gallery-look-tag {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      font-style: italic; color: white; margin-top: 0.2rem;
+    }
+    .gallery-look-actions { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+    .gallery-look-btn {
+      font-family: 'DM Mono', monospace; font-size: 0.55rem;
+      letter-spacing: 0.1em; color: white; background: none;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 0.25rem 0.6rem; cursor: none; transition: background 0.2s;
+    }
+    .gallery-look-btn:hover { background: rgba(255,255,255,0.15); }
+
+    /* MARKETPLACE */
+    .market-section { padding: 6rem 5rem; background: var(--off-white); }
+    .market-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .product-card {
+      background: white; cursor: none;
+      transition: transform 0.3s, box-shadow 0.3s; position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    }
+    .product-badge {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      font-family: 'DM Mono', monospace; font-size: 0.55rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem; background: var(--gold); color: var(--black); z-index: 1;
+    }
+    .product-badge.nuevo { background: var(--black); color: var(--cream); }
+    .product-img { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .product-card:hover .product-img img { transform: scale(1.04); }
+    .product-wishlist {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: white; border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s;
+    }
+    .product-wishlist:hover { transform: scale(1.15); }
+    .product-wishlist svg { width: 14px; height: 14px; color: var(--charcoal); }
+    .product-wishlist.saved svg { color: #C96A6A; fill: #C96A6A; }
+    .product-info { padding: 1rem; }
+    .product-brand {
+      font-family: 'DM Mono', monospace; font-size: 0.55rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.3rem;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      font-style: italic; color: var(--black); margin-bottom: 0.5rem;
+    }
+    .product-price-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .product-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--black); }
+    .product-price-old { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--warm-gray); text-decoration: line-through; }
+    .product-sizes { display: flex; gap: 0.3rem; margin-bottom: 0.75rem; }
+    .size-btn {
+      font-family: 'DM Mono', monospace; font-size: 0.55rem;
+      width: 28px; height: 28px; border: 1px solid rgba(0,0,0,0.15);
+      background: none; color: var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      cursor: none; transition: all 0.15s;
+    }
+    .size-btn:hover, .size-btn.selected { background: var(--black); color: var(--cream); border-color: var(--black); }
+    .btn-add-cart {
+      width: 100%; padding: 0.65rem;
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      background: var(--black); color: var(--cream); border: none;
+      cursor: none; transition: background 0.2s;
+    }
+    .btn-add-cart:hover { background: var(--gold); color: var(--black); }
+    .market-cta { text-align: center; margin-top: 3rem; }
+
+    @media (max-width: 900px) {
+      .gallery-masonry { columns: 2; }
+      .gallery-section { padding: 4rem 1.5rem; }
+      .market-grid { grid-template-columns: 1fr 1fr; }
+      .market-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="#">REDES MODA</a>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Explorar</a></li>
+    <li><a href="#galeria">Looks</a></li>
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#">Diseñadores</a></li>
+    <li><a href="#">Tendencias</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="social-icons">
+      <a href="#" class="social-icon instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+    <button class="btn-outline">Ingresar</button>
+    <button class="btn-solid">Registrarse</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left fade-up">
+    <div class="hero-tag">Colección 2026</div>
+    <h1 class="hero-headline">Tu estilo,<br><em>nuestra</em> pasarela.</h1>
+    <p class="hero-sub">Únete a la comunidad de moda más grande de Argentina. Descubre tendencias, conecta con diseñadores locales y comparte tu visión única con el mundo.</p>
+    <div class="hero-cta">
+      <button class="btn-solid">Explorar Looks</button>
+      <button class="btn-outline">Crear Perfil</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50k+</div>
+        <div class="stat-label">Comunidad</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Diseñadores</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid">
+      <div class="hero-img fade-up">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800" alt="Moda Argentina 1">
+        <div class="hero-img-overlay"></div>
+      </div>
+      <div class="hero-img fade-up">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800" alt="Moda Argentina 2">
+        <div class="hero-img-overlay"></div>
+      </div>
+      <div class="hero-img fade-up">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800" alt="Moda Argentina 3">
+        <div class="hero-img-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-content">
+    <div class="ticker-item"><span class="ticker-dot">•</span> Buenos Aires Fashion Week</div>
+    <div class="ticker-item"><span class="ticker-dot">•</span> Tendencias Invierno 2026</div>
+    <div class="ticker-item"><span class="ticker-dot">•</span> Diseño Sustentable</div>
+    <div class="ticker-item"><span class="ticker-dot">•</span> Streetwear BA</div>
+    <div class="ticker-item"><span class="ticker-dot">•</span> Buenos Aires Fashion Week</div>
+    <div class="ticker-item"><span class="ticker-dot">•</span> Tendencias Invierno 2026</div>
+  </div>
+</div>
+
+<div class="stories-section">
+  <div class="stories-scroll">
+    <div class="story-item story-add">
+      <div class="story-ring">
+        <div class="story-inner"><div class="story-add-icon">+</div></div>
+      </div>
+      <div class="story-label">Tu Look</div>
+    </div>
+    <div class="story-item">
+      <div class="story-ring">
+        <div class="story-inner"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150" alt="Avatar"></div>
+      </div>
+      <div class="story-label">Sofia_M</div>
+    </div>
+    <div class="story-item">
+      <div class="story-ring">
+        <div class="story-inner"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150" alt="Avatar"></div>
+      </div>
+      <div class="story-label">Nico.Design</div>
+    </div>
+    <div class="story-item">
+      <div class="story-ring">
+        <div class="story-inner"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150" alt="Avatar"></div>
+      </div>
+      <div class="story-label">ValenBA</div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Feed Inspiración</div>
+      <h2 class="section-title">Looks <em>Destacados</em></h2>
+    </div>
+    <a href="#" class="see-all">Ver Feed Completo &rarr;</a>
+  </div>
+  
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-img">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=600" alt="Look 1">
+      </div>
+      <div class="post-info">
+        <div class="post-user">
+          <div class="avatar">SM</div>
+          <span class="user-name">@sofia_moda</span>
+        </div>
+        <p class="post-caption">Probando la nueva colección urbana en Palermo. ¿Qué les parece el contraste de texturas?</p>
+        <div class="post-tags">
+          <span class="tag">#StreetStyle</span>
+          <span class="tag">#OOTD</span>
+        </div>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn liked"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 1.2k</button>
+        <button class="action-btn" onclick="toggleComments(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 45</button>
+      </div>
+      <div class="comments-section">
+        <div class="comments-list">
+          <div class="comment-item">
+            <div class="avatar comment-avatar">LC</div>
+            <div class="comment-body">
+              <div class="comment-user">@lucas_creativo</div>
+              <div class="comment-text">¡Increíble la combinación de colores!</div>
+            </div>
+          </div>
+        </div>
+        <div class="comment-input-row">
+          <input type="text" class="comment-input" placeholder="Agrega un comentario...">
+          <button class="comment-send">Enviar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-img">
+        <img src="https://images.unsplash.com/photo-1509631179647-0c11caa152ca?auto=format&fit=crop&w=600" alt="Look 2">
+      </div>
+      <div class="post-info">
+        <div class="post-user">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150" alt="Avatar"></div>
+          <span class="user-name">@nico.design</span>
+        </div>
+        <p class="post-caption">Vibras vintage para este viernes.</p>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-img">
+        <img src="https://images.unsplash.com/photo-1524041255072-7da0525d6b34?auto=format&fit=crop&w=600" alt="Look 3">
+      </div>
+      <div class="post-info">
+        <div class="post-user">
+          <div class="avatar">VB</div>
+          <span class="user-name">@valen_ba</span>
+        </div>
+        <p class="post-caption">Texturas de invierno ❄️.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section" id="galeria">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Lookbook</div>
+      <h2 class="section-title">Galería <em>Urbana</em></h2>
+    </div>
+  </div>
+  <div class="gallery-filters">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Streetwear</button>
+    <button class="filter-btn">Alta Costura</button>
+    <button class="filter-btn">Vintage</button>
+  </div>
+  <div class="gallery-masonry">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=500" alt="Gallery 1">
+      <div class="gallery-overlay">
+        <div class="gallery-look-user">@mariana_style</div>
+        <div class="gallery-look-tag">Streetwear Edition</div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=500" alt="Gallery 2">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1485230895905-ef05ba4d4549?auto=format&fit=crop&w=500" alt="Gallery 3">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1492447273231-0f8fecec1e3a?auto=format&fit=crop&w=500" alt="Gallery 4">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=500" alt="Gallery 5">
+    </div>
+  </div>
+</section>
+
+<section class="designers-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Talento Local</div>
+      <h2 class="section-title">Diseñadores <em>Destacados</em></h2>
+    </div>
+    <a href="#" class="see-all" style="color:var(--cream); border-color:var(--cream);">Ver Todos &rarr;</a>
+  </div>
+  <div class="designers-grid">
+    <div class="designer-card">
+      <div class="designer-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400" alt="Diseñador 1"></div>
+      <div class="designer-overlay"></div>
+      <div class="designer-info">
+        <div class="designer-name">Martín Silva</div>
+        <div class="designer-handle">@silva.couture</div>
+        <button class="designer-follow">Seguir</button>
+      </div>
+    </div>
+    <div class="designer-card">
+      <div class="designer-img"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400" alt="Diseñador 2"></div>
+      <div class="designer-overlay"></div>
+      <div class="designer-info">
+        <div class="designer-name">Camila Rosas</div>
+        <div class="designer-handle">@camilarosas.ba</div>
+        <button class="designer-follow">Seguir</button>
+      </div>
+    </div>
+    <div class="designer-card">
+      <div class="designer-img"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400" alt="Diseñador 3"></div>
+      <div class="designer-overlay"></div>
+      <div class="designer-info">
+        <div class="designer-name">Juana & Co.</div>
+        <div class="designer-handle">@juanaco</div>
+        <button class="designer-follow">Seguir</button>
+      </div>
+    </div>
+    <div class="designer-card">
+      <div class="designer-img"><img src="https://images.unsplash.com/photo-1488161628813-04466f872507?auto=format&fit=crop&w=400" alt="Diseñador 4"></div>
+      <div class="designer-overlay"></div>
+      <div class="designer-info">
+        <div class="designer-name">Sustenta Studio</div>
+        <div class="designer-handle">@sustenta.arg</div>
+        <button class="designer-follow">Seguir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="market-section" id="tienda">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Marketplace</div>
+      <h2 class="section-title">Encuentra tu <em>Prenda</em></h2>
+    </div>
+    <a href="#" class="see-all">Visitar Tienda &rarr;</a>
+  </div>
+  <div class="market-grid">
+    <div class="product-card">
+      <div class="product-badge nuevo">Nuevo</div>
+      <button class="product-wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1550614000-4b95d4662247?auto=format&fit=crop&w=400" alt="Product"></div>
+      <div class="product-info">
+        <div class="product-brand">SILVA COUTURE</div>
+        <div class="product-name">Chaqueta Oversize Cuerina</div>
+        <div class="product-price-row">
+          <span class="product-price">$85.000</span>
+        </div>
+        <div class="product-sizes">
+          <button class="size-btn">S</button>
+          <button class="size-btn selected">M</button>
+          <button class="size-btn">L</button>
+        </div>
+        <button class="btn-add-cart">Añadir al Carrito</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-badge">Top Ventas</div>
+      <button class="product-wishlist saved"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=400" alt="Product"></div>
+      <div class="product-info">
+        <div class="product-brand">CAMILA ROSAS</div>
+        <div class="product-name">Zapatos Taco Aguja</div>
+        <div class="product-price-row">
+          <span class="product-price">$120.000</span>
+          <span class="product-price-old">$150.000</span>
+        </div>
+        <div class="product-sizes">
+          <button class="size-btn">36</button>
+          <button class="size-btn">37</button>
+          <button class="size-btn">38</button>
+        </div>
+        <button class="btn-add-cart">Añadir al Carrito</button>
+      </div>
+    </div>
+  </div>
+  <div class="market-cta">
+    <button class="btn-outline">Ver más productos</button>
+  </div>
+</section>
+
+<section class="topics-section">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Explorar</div>
+      <h2 class="section-title">Temas en <em>Tendencia</em></h2>
+    </div>
+  </div>
+  <div class="topics-grid">
+    <div class="topic-card">
+      <img class="topic-img" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600" alt="Topic 1">
+      <div class="topic-overlay">
+        <div class="topic-name">Sustentabilidad</div>
+        <div class="topic-count">1.2k posts</div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <img class="topic-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400" alt="Topic 2">
+      <div class="topic-overlay">
+        <div class="topic-name">Urbano</div>
+        <div class="topic-count">850 posts</div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <img class="topic-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400" alt="Topic 3">
+      <div class="topic-overlay">
+        <div class="topic-name">Minimal</div>
+        <div class="topic-count">640 posts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="newsletter-left">
+    <div class="section-label">Únete al Club</div>
+    <h2 class="newsletter-title">Recibe lo último en moda directo en tu inbox.</h2>
+    <p class="newsletter-sub">Sin spam. Solo tendencias frescas, eventos exclusivos y lanzamientos de diseñadores argentinos antes que nadie.</p>
+  </div>
+  <div class="newsletter-right">
+    <form class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="tu@email.com" required>
+      <button type="submit" class="newsletter-submit">Suscribirme</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">REDES MODA</div>
+  <ul class="footer-links">
+    <li><a href="#">Términos</a></li>
+    <li><a href="#">Privacidad</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <div class="social-icons footer-social">
+    <a href="https://www.instagram.com/redesmodatucuman" target="_blank" rel="noopener" class="social-icon instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+    <a href="https://www.facebook.com/redesmoda" target="_blank" rel="noopener" class="social-icon facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Redes Moda Argentina. Todos los derechos reservados.</div>
+</footer>
+
+<div class="whatsapp-fab">
+  <div class="whatsapp-tooltip">¿Necesitas ayuda?</div>
+  <a href="https://wa.me/3816292368" target="_blank" rel="noopener" class="whatsapp-btn">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.125-.339-.153-.94-.378-1.785-1.135-.705-.631-1.18-1.412-1.32-1.65-.138-.237-.015-.366.104-.485.105-.104.237-.275.355-.413.12-.138.158-.236.237-.394.08-.158.04-.296-.02-.415-.059-.118-.52-1.255-.713-1.718-.188-.452-.38-.39-.52-.397-.132-.007-.284-.007-.442-.007-.158 0-.415.059-.633.296-.217.236-.829.81-.829 1.975 0 1.165.85 2.29 1.047 2.553.197.264 1.74 2.656 4.215 3.725 1.033.447 1.839.714 2.467.914.59.187 1.128.161 1.554.098.477-.07 1.464-.598 1.67-1.176.205-.578.205-1.074.144-1.176-.06-.103-.218-.163-.454-.282z"/>
+    </svg>
+  </a>
+</div>
+<script>
+  // Script para el custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    
+    setTimeout(() => {
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  document.addEventListener('mousedown', () => {
+    cursorRing.style.transform = 'translate(-50%, -50%) scale(0.8)';
+    cursorRing.style.borderColor = 'var(--rose)';
+  });
+  
+  document.addEventListener('mouseup', () => {
+    cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+    cursorRing.style.borderColor = 'var(--gold)';
+  });
+
+  const hoverElements = document.querySelectorAll('a, button, .post-card, .gallery-item, .product-card, input');
+  hoverElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursorRing.style.width = '50px';
+      cursorRing.style.height = '50px';
+      cursorRing.style.background = 'rgba(201, 168, 76, 0.1)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursorRing.style.width = '36px';
+      cursorRing.style.height = '36px';
+      cursorRing.style.background = 'transparent';
+    });
+  });
+
+  // Toggle Comentarios en Feed
+  function toggleComments(btn) {
+    const section = btn.closest('.post-card').querySelector('.comments-section');
+    section.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
